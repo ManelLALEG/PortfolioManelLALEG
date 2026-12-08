@@ -1,0 +1,388 @@
+/* ==========================================================================
+   Portfolio de Manel Laleg — « Ma chambre en 3D »
+   Sommaire : 1. Variables  2. Base  3. Barre du haut  4. Accueil (lobby)
+              5. La porte  6. La chambre 3D (Three.js)  7. Numéros des objets
+              8. Fenêtre d'information  9. Mode liste  10. Pied de page
+              11. Page CV  12. Animations  13. Mobile  14. Impression
+   ========================================================================== */
+
+/* ---------- 1. Variables ---------- */
+:root {
+    --bleu: #0B2A5B;
+    --bleu-2: #133C7E;
+    --bleu-nuit: #071C3D;
+    --bleu-pale: #EEF3FB;
+    --rouge: #C8102E;
+    --rouge-clair: #FF8C9E;
+    --blanc: #FFFFFF;
+    --texte: #14213D;
+    --texte-2: #4A5672;
+    --ligne: #D9E1EE;
+    --ombre: 0 18px 40px -22px rgba(11, 42, 91, .5);
+    --police: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --titre: Georgia, 'Times New Roman', serif;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+
+
+    --fond-scene: #141A3A;   /* fond de la section chambre (les couleurs 3D sont dans js/chambre.js) */
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--blanc); color: var(--texte); font-family: var(--police); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: var(--bleu-2); }
+a:hover { color: var(--rouge); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.15; }
+p { margin: 0 0 1em; }
+.conteneur { width: 100%; max-width: 1160px; margin-inline: auto; padding-inline: 24px; }
+.cache { display: none !important; }
+
+.bouton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 24px; cursor: pointer;
+    border: 2px solid var(--rouge); background: var(--rouge); color: #fff; text-decoration: none;
+    font: 700 13px var(--police); letter-spacing: .12em; text-transform: uppercase;
+    transition: background .3s, color .3s, transform .3s var(--ease);
+}
+.bouton:hover { background: #A00D25; border-color: #A00D25; color: #fff; transform: translateY(-2px); }
+.bouton--clair { background: transparent; border-color: var(--bleu); color: var(--bleu); }
+.bouton--clair:hover { background: var(--bleu); border-color: var(--bleu); color: #fff; }
+
+/* ---------- 3. Barre du haut ---------- */
+.barre { position: sticky; top: 0; z-index: 50; background: var(--bleu-nuit); color: rgba(255, 255, 255, .8); font-size: 13px; }
+.barre .conteneur { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 52px; }
+.logo { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; font-size: 13px; }
+.logo-ml { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; font-family: var(--titre); letter-spacing: 0; position: relative; }
+.logo-ml::after { content: ''; position: absolute; right: -5px; bottom: -5px; width: 10px; height: 10px; background: var(--rouge); }
+.barre-droite { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.barre a { color: #fff; text-decoration: none; }
+.barre a:hover { color: var(--rouge-clair); }
+.horloge { font-variant-numeric: tabular-nums; }
+.horloge::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #3DDC84; animation: clignote 2s infinite; }
+
+/* ---------- 4. Accueil (lobby) ---------- */
+.lobby { padding-block: 72px 88px; background: linear-gradient(180deg, var(--bleu-pale), #fff); }
+.lobby .conteneur { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; }
+.portrait { position: relative; padding: 0 16px 16px 0; }
+.portrait::before { content: ''; position: absolute; top: 16px; left: 16px; right: 0; bottom: 0; border: 2px solid var(--rouge); }
+.portrait-vide {
+    position: relative; aspect-ratio: 4 / 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(160deg, var(--bleu-2), var(--bleu)); color: rgba(255, 255, 255, .8);
+}
+.portrait-vide span { font-family: var(--titre); font-size: 80px; color: #fff; line-height: 1; }
+.portrait-vide small { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+.portrait img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.sur-titre { font-size: 12px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--rouge); }
+.lobby h1 { margin: 10px 0 6px; font-family: var(--titre); font-weight: 400; font-size: clamp(44px, 6vw, 72px); color: var(--bleu); letter-spacing: .02em; }
+.lobby-role { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.lobby-poste { color: var(--texte-2); margin-bottom: 18px; }
+.lobby-bio { color: var(--texte-2); max-width: 62ch; }
+.chiffres { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0; }
+.chiffre { min-width: 150px; padding: 14px 18px; background: #fff; border-left: 3px solid var(--rouge); box-shadow: var(--ombre); }
+.chiffre b { display: block; font-family: var(--titre); font-size: 28px; font-weight: 400; color: var(--bleu); line-height: 1.1; }
+.chiffre span { font-size: 13px; color: var(--texte-2); }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.puces span { padding: 6px 12px; border: 1px solid var(--ligne); background: #fff; font-size: 13px; font-weight: 600; color: var(--bleu); }
+.liens { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+/* ---------- 5. La porte ---------- */
+.entree { padding-block: 72px; background: var(--bleu-nuit); color: #fff; text-align: center; overflow: hidden; }
+.entree h2 { font-family: var(--titre); font-weight: 400; font-size: clamp(30px, 4vw, 46px); margin-bottom: 8px; }
+.entree p { color: rgba(255, 255, 255, .75); margin: 0; }
+.porte-cadre {
+    position: relative; display: block; width: 240px; height: 380px; margin: 36px auto 28px; padding: 0; perspective: 900px; cursor: pointer;
+    border: 10px solid #2A4A80; border-bottom: 0; background: radial-gradient(circle at 50% 40%, #FFE9B8, #F2B25C 60%, #B86A1E);
+    box-shadow: 0 0 80px rgba(255, 200, 120, .25);
+}
+.porte {
+    position: absolute; inset: 0; transform-origin: left center; transition: transform 1.4s var(--ease);
+    background: linear-gradient(90deg, #1A3A72, var(--bleu-2)); border: 2px solid #0E2550;
+}
+.porte::before, .porte::after { content: ''; position: absolute; left: 18px; right: 18px; border: 2px solid rgba(255, 255, 255, .15); }
+.porte::before { top: 20px; height: 150px; }
+.porte::after { bottom: 20px; height: 150px; }
+.poignee { position: absolute; right: 18px; top: 50%; width: 12px; height: 34px; border-radius: 6px; background: var(--rouge); }
+.plaque { position: absolute; left: 50%; top: 186px; transform: translateX(-50%); padding: 6px 12px; background: #fff; color: var(--bleu); font-size: 11px; font-weight: 800; letter-spacing: .16em; white-space: nowrap; }
+.porte-cadre.ouverte .porte { transform: rotateY(-105deg); }
+
+/* ---------- 6. Le bureau en 3D ---------- */
+.bureau { background: #0F0E14; color: #fff; }
+.bureau-tete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.bureau-tete h2 { font-family: var(--titre); font-weight: 400; font-size: clamp(30px, 4vw, 44px); }
+.bureau-tete p { margin: 6px 0 0; color: rgba(255, 255, 255, .7); font-size: 15px; }
+.commandes { display: flex; flex-wrap: wrap; gap: 8px; }
+.commandes button {
+    padding: 10px 16px; border: 1px solid rgba(255, 255, 255, .35); background: transparent; color: #fff; cursor: pointer;
+    font: 700 12px var(--police); letter-spacing: .12em; text-transform: uppercase; transition: background .2s, border-color .2s;
+}
+.commandes button:hover, .commandes button[aria-pressed="true"] { background: var(--rouge); border-color: var(--rouge); }
+
+/* Le cadre dans lequel Three.js dessine la chambre */
+.scene {
+    position: relative; height: 100vh; height: 100svh; overflow: hidden; cursor: grab; touch-action: pan-y;
+    background: #0F0E14;   /* plein écran, sans cadre : on arrive directement devant la porte */
+}
+/* Petits boutons (jour / nuit, mode liste) en haut à droite, une fois dans la chambre */
+.scene .commandes { position: absolute; right: 14px; top: 14px; z-index: 3; display: none; gap: 6px; }
+.scene.dans-la-chambre .commandes { display: flex; }
+.scene .commandes button { padding: 7px 14px; border-radius: 999px; border-color: rgba(255, 255, 255, .25); background: rgba(14, 19, 48, .7); font-size: 11px; }
+.bandeau-3d[hidden], .entrer[hidden] { display: none; }
+.liste-objets { padding: 24px; }
+.retour-3d { font-weight: 700; }
+.scene:active { cursor: grabbing; }
+.scene canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.scene-chargement { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; color: rgba(255, 255, 255, .7); }
+
+/* ---------- 7. Numéros posés sur les objets 3D ---------- */
+.etiquettes-3d { position: absolute; inset: 0; pointer-events: none; }
+/* Pastille « point + numéro + nom » (comme une épingle sur une carte) */
+.objet {
+    position: absolute; left: 0; top: 0; z-index: 2; display: flex; align-items: center; gap: 7px;
+    padding: 5px 12px 5px 6px; margin: -15px 0 0 -15px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, .35); background: rgba(27, 37, 80, .78); color: #fff;
+    font: 600 12px var(--police); pointer-events: auto; backdrop-filter: blur(4px); transition: opacity .3s, background .2s;
+}
+.objet i { width: 10px; height: 10px; border-radius: 50%; background: #E8B4C4; box-shadow: 0 0 0 4px rgba(232, 180, 196, .3); animation: pulsation 2.2s infinite; }
+.objet b { color: #C9A227; }
+.objet:hover, .objet:focus-visible, .objet.survol { background: rgba(232, 180, 196, .95); color: #1B2550; }
+.objet:hover b, .objet.survol b { color: #1B2550; }
+.objet.cache-3d { opacity: 0; pointer-events: none; }
+.entrer {
+    position: absolute; left: 50%; top: 7%; transform: translateX(-50%); z-index: 3; cursor: pointer; border-radius: 999px;
+    padding: 16px 32px; border: 0; background: #F7F3EE; color: #1B2550;
+    font: 600 20px var(--police); box-shadow: 0 10px 30px rgba(0, 0, 0, .4); transition: transform .2s, background .2s;
+}
+.entrer:hover { background: #E8B4C4; transform: translateX(-50%) scale(1.04); }
+
+/* Barre du bas : visite guidée + accès direct aux objets */
+.barre-3d {
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; max-width: calc(100% - 24px);
+    display: flex; gap: 6px; padding: 6px; overflow-x: auto; border-radius: 999px; background: rgba(14, 19, 48, .78); backdrop-filter: blur(6px);
+}
+.barre-3d[hidden] { display: none; }
+.barre-3d button {
+    flex: 0 0 auto; padding: 7px 12px; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, .85);
+    font: 600 12px var(--police); cursor: pointer; white-space: nowrap;
+}
+.barre-3d button b { margin-right: 5px; color: #C9A227; }
+.barre-3d button:hover { background: rgba(255, 255, 255, .12); }
+.barre-3d .visite { background: #E8B4C4; color: #1B2550; font-weight: 800; }
+
+/* En haut à gauche : nom et heure de Paris */
+.bandeau-3d {
+    position: absolute; left: 14px; top: 14px; z-index: 3; display: flex; gap: 10px; align-items: center; pointer-events: none;
+    padding: 7px 14px; border-radius: 999px; background: rgba(14, 19, 48, .7); font: 600 13px var(--police);
+}
+.heure-3d { color: #C9BFEA; }
+
+/* Infobulle de l'horloge */
+.infobulle-3d {
+    position: absolute; z-index: 4; display: flex; flex-direction: column; min-width: 200px; pointer-events: none;
+    padding: 10px 14px; border-radius: 10px; background: #F7F3EE; color: #1B2550; box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+    font: 13px var(--police); text-transform: none;
+}
+.infobulle-3d[hidden] { display: none; }
+.infobulle-3d strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+.infobulle-3d span::first-letter { text-transform: uppercase; }
+.infobulle-3d small { color: #6B6290; }
+
+.barre-3d .depart, .barre-3d .sortir { color: #C9BFEA; }
+
+/* Boutons pour marcher sur téléphone / tablette (uniquement sur écran tactile) */
+.pave-3d { display: none; }
+@media (pointer: coarse) {
+    .pave-3d:not([hidden]) {
+        position: absolute; right: 14px; bottom: 70px; z-index: 3; display: grid; gap: 6px;
+        grid-template-columns: repeat(3, 46px); grid-template-areas: ". av ." "ga ar dr";
+    }
+}
+.pave-3d button { height: 46px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 12px; background: rgba(14, 19, 48, .7); color: #fff; font-size: 16px; touch-action: none; }
+.pave-avant { grid-area: av; } .pave-gauche { grid-area: ga; } .pave-arriere { grid-area: ar; } .pave-droite { grid-area: dr; }
+
+/* Petit tutoriel de la première visite */
+.tuto-3d {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; width: min(380px, 88%);
+    padding: 20px 22px; border-radius: 16px; background: rgba(247, 243, 238, .97); color: #1B2550; text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .45); font-size: 14px;
+}
+.tuto-3d p { margin: 0 0 8px; }
+.tuto-3d kbd { display: inline-block; min-width: 22px; margin: 0 2px; padding: 1px 6px; border: 1px solid #C9BFEA; border-radius: 5px; background: #fff; font: 700 12px var(--police); }
+.tuto-3d button { margin-top: 6px; padding: 9px 20px; border: 0; border-radius: 999px; background: #1B2550; color: #fff; font: 700 13px var(--police); cursor: pointer; }
+
+@media (max-width: 640px) {
+    .objet span { display: none; }
+    .objet { padding: 5px 9px 5px 6px; }
+}
+.legende { margin: 14px 0 0; font-size: 14px; color: rgba(255, 255, 255, .7); text-align: center; }
+
+/* ---------- 8. Fenêtre d'information (modale) ---------- */
+.modale { padding: 0; border: 0; width: min(760px, 94vw); max-height: 88vh; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7); }
+.modale::backdrop { background: rgba(7, 28, 61, .78); }
+.modale[open] { animation: entreeModale .45s var(--ease); }
+.modale-tete { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 26px; background: var(--bleu); color: #fff; }
+.modale-tete h3 { font-family: var(--titre); font-weight: 400; font-size: 26px; }
+.modale-tete .num { color: var(--rouge-clair); margin-right: 10px; }
+.fermer { flex: 0 0 40px; height: 40px; border: 1px solid rgba(255, 255, 255, .4); background: transparent; color: #fff; font-size: 22px; cursor: pointer; }
+.fermer:hover { background: var(--rouge); border-color: var(--rouge); }
+.modale-corps { padding: 26px; }
+.modale-pied { display: flex; justify-content: space-between; gap: 10px; padding: 0 26px 24px; }
+.modale-pied button { padding: 10px 16px; border: 1px solid var(--ligne); background: #fff; color: var(--bleu); font: 700 12px var(--police); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.modale-pied button:hover { border-color: var(--bleu); }
+
+/* Contenus des fenêtres */
+.cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.carte { padding: 18px; border: 1px solid var(--ligne); border-top: 3px solid var(--rouge); }
+.carte h4 { font-size: 17px; color: var(--bleu); margin-bottom: 6px; }
+.carte p { font-size: 14.5px; color: var(--texte-2); margin: 0 0 8px; }
+.carte--ia { background: var(--bleu-pale); }
+.badge { display: inline-block; margin-bottom: 8px; padding: 3px 8px; background: var(--rouge); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; }
+.etiquettes { display: flex; flex-wrap: wrap; gap: 6px; }
+.etiquettes span { padding: 3px 9px; background: var(--bleu-pale); border: 1px solid var(--ligne); font-size: 12px; font-weight: 600; color: var(--bleu); }
+.a-completer { color: var(--rouge) !important; font-style: italic; }
+.sous-titre { margin: 22px 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--rouge); }
+.sous-titre:first-child { margin-top: 0; }
+.liste-soft { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.liste-soft li { padding: 12px 14px; background: var(--bleu-pale); border-left: 3px solid var(--rouge); font-size: 14.5px; color: var(--texte-2); }
+.liste-soft b { display: block; color: var(--bleu); }
+.frise { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--ligne); }
+.frise li { position: relative; padding: 0 0 20px 24px; }
+.frise li::before { content: ''; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; background: var(--rouge); transform: rotate(45deg); }
+.frise .date { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--rouge); }
+.frise h4 { color: var(--bleu); font-size: 17px; }
+.frise p { margin: 0; font-size: 15px; color: var(--texte-2); }
+.choix-cv { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.choix-cv a { display: flex; flex-direction: column; gap: 4px; padding: 22px; border: 2px solid var(--bleu); text-decoration: none; color: var(--bleu); transition: background .2s, color .2s; }
+.choix-cv a:hover { background: var(--bleu); color: #fff; }
+.choix-cv b { font-size: 20px; }
+
+/* ---------- 9. Mode liste (même contenu, sans 3D) ---------- */
+.liste-objets { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.liste-objets button {
+    display: flex; align-items: center; gap: 14px; padding: 18px; text-align: left; cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .05); color: #fff; font: 600 16px var(--police);
+    transition: background .2s, border-color .2s;
+}
+.liste-objets button:hover { background: rgba(255, 255, 255, .12); border-color: var(--rouge); }
+.liste-objets b { display: flex; align-items: center; justify-content: center; flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--rouge); }
+
+/* ---------- 10. Pied de page ---------- */
+.pied { background: var(--bleu-nuit); color: rgba(255, 255, 255, .7); font-size: 14px; padding-block: 28px; }
+.pied .conteneur { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.pied a { color: #fff; }
+.sans-js { padding: 40px 24px; text-align: center; background: #FFF4D6; }
+
+/* ---------- 11. Page CV (cv.html) ---------- */
+.entete { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 1px solid var(--ligne); }
+.entete .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
+.entete .logo { color: var(--bleu); }
+.entete .logo-ml { border-color: var(--bleu); }
+.logo-nom { letter-spacing: .26em; }
+.menu ul { list-style: none; margin: 0; padding: 0; display: flex; }
+.menu a { display: block; padding: 10px 12px; color: var(--texte); text-decoration: none; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.menu a:hover { color: var(--rouge); }
+.cv-page { background: var(--bleu-pale); }
+.cv-outils { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 28px; }
+.langues { display: inline-flex; border: 2px solid var(--bleu); }
+.langues button {
+    padding: 10px 20px; border: 0; background: #fff; color: var(--bleu); cursor: pointer;
+    font: 700 13px var(--police); letter-spacing: .14em;
+}
+.langues button[aria-pressed="true"] { background: var(--bleu); color: #fff; }
+.cv { display: grid; grid-template-columns: 300px 1fr; background: #fff; box-shadow: var(--ombre); margin-bottom: 80px; }
+.cv-cote { padding: 40px 30px; background: var(--bleu); color: #fff; }
+.cv-cote h1 { font-family: var(--titre); font-weight: 400; font-size: 34px; letter-spacing: .06em; }
+.cv-cote .poste { margin: 10px 0 28px; padding-bottom: 20px; border-bottom: 2px solid var(--rouge); color: rgba(255, 255, 255, .85); font-size: 15px; }
+.cv-cote h2 { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #FF8C9E; margin: 26px 0 10px; }
+.cv-cote ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.cv-cote li { padding: 4px 0; }
+.cv-cote a { color: #fff; }
+.cv-main { padding: 40px 44px; }
+.cv-main h2 { display: flex; align-items: center; gap: 12px; font-size: 14px; letter-spacing: .22em; text-transform: uppercase; color: var(--bleu); margin: 30px 0 16px; }
+.cv-main h2:first-child { margin-top: 0; }
+.cv-main h2::after { content: ''; flex: 1; height: 1px; background: var(--ligne); }
+.cv-bloc { margin-bottom: 18px; }
+.cv-bloc h3 { font-size: 17px; color: var(--texte); }
+.cv-bloc .meta { font-size: 13px; font-weight: 700; color: var(--rouge); letter-spacing: .04em; }
+.cv-bloc p, .cv-bloc li { font-size: 15px; color: var(--texte-2); }
+.cv-bloc ul { margin: 6px 0 0; padding-left: 18px; }
+/* Bascule de langue : on masque la langue non choisie */
+html[lang="fr"] [lang="en"], html[lang="en"] [lang="fr"] { display: none !important; }
+
+
+/* ---------- 12. Animations ---------- */
+.apparition { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--delai, 0s); }
+.apparition.visible { opacity: 1; transform: none; }
+@keyframes clignote { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes pulsation { 0% { box-shadow: 0 0 0 0 rgba(200, 16, 46, .7); } 70% { box-shadow: 0 0 0 16px rgba(200, 16, 46, 0); } 100% { box-shadow: 0 0 0 0 rgba(200, 16, 46, 0); } }
+@keyframes entreeModale { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .apparition { opacity: 1; transform: none; }
+}
+
+/* ---------- 13. Téléphones et tablettes ---------- */
+@media (max-width: 900px) {
+    .lobby .conteneur { grid-template-columns: 1fr; gap: 36px; }
+    .portrait { max-width: 260px; }
+    .cartes, .liste-soft, .choix-cv, .cv { grid-template-columns: 1fr; }
+    .scene { height: 480px; }
+}
+@media (max-width: 560px) {
+    .scene { height: 420px; }
+    .modale-corps { padding: 20px; }
+    .cv-main { padding: 30px 22px; }
+}
+
+/* ---------- 14. Impression du CV ---------- */
+@media print {
+    .entete, .cv-outils, .pied { display: none !important; }
+    .cv-page { background: #fff; }
+    .cv { box-shadow: none; margin: 0; grid-template-columns: 240px 1fr; }
+    .cv-cote, .cv-cote * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .conteneur { max-width: none; padding: 0; }
+    @page { margin: 10mm; }
+}
+
+/* ---------- Niveaux, livres et cadres (contenu de js/config.js) ---------- */
+.niveau { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.niveau--maitrise { background: #1B2550; color: #fff; }
+.niveau--pratique { background: #C9BFEA; color: #1B2550; }
+.niveau--apprentissage { background: #FAD4E4; color: #7A2348; }
+.legende-niveaux { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.liste-livres { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.liste-livres .livre, .galerie-cadres .vignette {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; cursor: pointer; text-align: left;
+    border: 1px solid var(--ligne); border-left: 6px solid var(--couleur-livre, #C9BFEA); background: #fff; color: var(--texte); font: inherit; font-size: 14px;
+}
+.liste-livres .livre:hover, .galerie-cadres .vignette:hover { border-color: #1B2550; }
+.galerie-cadres { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+.galerie-cadres .vignette { border-left-color: #C9A227; }
+.galerie-cadres .vignette span { color: var(--texte-2); font-size: 13px; }
+.fiche-livre { border-left: 6px solid var(--couleur-livre, #C9BFEA); padding-left: 16px; }
+.fiche-tete { display: flex; gap: 10px; align-items: center; }
+.fiche-tete .categorie { color: var(--texte-2); font-size: 14px; }
+.image-grande { margin: 0; text-align: center; }
+.image-grande img { max-width: 100%; max-height: 65vh; border: 8px solid #F7F3EE; box-shadow: var(--ombre); }
+.image-grande figcaption { margin-top: 10px; color: var(--texte-2); }
+.image-vide { padding: 60px 20px; border: 2px dashed #C9BFEA; color: var(--texte-2); }
+.modale-pied[hidden] { display: none; }
+
+/* ---------- Tableau en liège : post-it RGPD et cybersécurité ---------- */
+.postits { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 8px; }
+.postit-mini {
+    display: flex; flex-direction: column; gap: 2px; min-height: 92px; padding: 14px 12px; border: 0; cursor: pointer; text-align: left;
+    background: var(--couleur-postit, #FFF3A8); color: #1F2330; font: inherit; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .45);
+    transform: rotate(-1deg); transition: transform .2s;
+}
+.postit-mini:nth-child(even) { transform: rotate(1.2deg); }
+.postit-mini:hover { transform: rotate(0) scale(1.05); }
+.postit-mini b { font-size: 16px; }
+.postit-mini span { font-size: 13px; color: #4A4F66; }
+.fiche-postit { border-left: 8px solid var(--couleur-postit, #FFF3A8); padding-left: 16px; }
+.fiche-postit h4 { margin: 14px 0 4px; color: var(--bleu); }
+.fiche-postit p { margin: 0; }
+.legende-sources { margin-top: 12px; font-size: 13px; color: var(--texte-2); }

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manel Laleg — Ma chambre en 3D</title>
+    <meta name="claude:search" content="Portfolio étudiant présenté comme une chambre rose en 3D que l'on visite. On ouvre une porte, puis on clique sur des objets (écrans, tableau, diplôme, cadres de certifications, balcon) pour découvrir projets, compétences et parcours. Ambiance de nuit avec guirlande lumineuse, réalisée avec Three.js.">
+    <meta name="description" content="Portfolio de Manel Laleg, étudiante en BTS SIO SLAM en alternance : entrez dans son bureau virtuel. Projets sur les écrans, compétences au tableau, parcours au mur.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<noscript>
+    <p class="sans-js">Le bureau virtuel a besoin de JavaScript. Vous pouvez lire mon <a href="cv.html">CV</a> ou m'écrire : <a href="mailto:manellaleg02@icloud.com">manellaleg02@icloud.com</a>.</p>
+</noscript>
+
+<main>
+    <!-- ===== 1. La chambre en 3D, en plein écran : on arrive directement devant la porte ===== -->
+    <section id="bureau" class="bureau">
+        <!-- La chambre en 3D : Three.js dessine dans ce cadre (voir js/chambre.js) -->
+        <div class="scene" aria-label="Chambre en 3D : ouvrez la porte pour entrer">
+            <p class="scene-chargement">Chargement de la chambre…</p>
+            <!-- Les numéros sont placés par-dessus le dessin 3D, au bon endroit, par js/chambre.js -->
+            <div class="etiquettes-3d"></div>
+            <!-- Petits boutons en haut à droite (visibles une fois entré) -->
+            <div class="commandes">
+                <button type="button" data-action="ambiance">☀ Jour</button>
+                <button type="button" data-action="liste" aria-pressed="false">Mode liste</button>
+            </div>
+        </div>
+
+        <!-- Mode liste : les mêmes objets, sans la 3D -->
+        <div class="liste-objets cache">
+            <button type="button" data-action="liste" class="retour-3d">← Revenir à la chambre en 3D</button>
+            <button type="button" data-objet="1"><b>1</b> Les 3 écrans — mes projets</button>
+            <button type="button" data-objet="2"><b>2</b> Le tableau — l'architecture MVC</button>
+            <button type="button" data-objet="3"><b>3</b> Les cadres — mes certifications</button>
+            <button type="button" data-objet="4"><b>4</b> La bibliothèque — mes compétences</button>
+            <button type="button" data-objet="5"><b>5</b> Le porte-documents — mon CV</button>
+            <button type="button" data-objet="6"><b>6</b> L'enveloppe — me contacter</button>
+            <button type="button" data-objet="7"><b>7</b> Le balcon — ma vision</button>
+            <button type="button" data-objet="8"><b>8</b> Le calendrier — mon parcours</button>
+            <button type="button" data-objet="9"><b>9</b> Le tableau en liège — RGPD et cybersécurité</button>
+        </div>
+    </section>
+
+    <!-- ===== 2. À propos (sous la chambre, en faisant défiler) ===== -->
+    <section id="accueil" class="lobby">
+        <div class="conteneur">
+            <div class="portrait apparition">
+                <!-- PHOTO : mets ton image dans images/ (ex. images/manel.jpg), puis remplace
+                     tout le bloc <div class="portrait-vide"> par :
+                     <img src="images/manel.jpg" alt="Portrait de Manel Laleg"> -->
+                <div class="portrait-vide"><span>ML</span><small>Photo à venir</small></div>
+            </div>
+            <div class="apparition" style="--delai:.15s">
+                <p class="sur-titre">Portfolio · BTS SIO SLAM</p>
+                <h1>Manel Laleg</h1>
+                <p class="lobby-role">Développeuse en formation, future ingénieure d'affaires en IA</p>
+                <p class="lobby-poste">En alternance chez Aptitudes Méditerranée, revendeur du logiciel EBP CRM, à Marseille.</p>
+                <p class="lobby-bio">Je développe des applications et je m'intéresse à ce que la technologie apporte concrètement aux entreprises. Plutôt qu'une simple page, je vous invite dans ma chambre en 3D : chaque objet raconte une partie de mon parcours.</p>
+                <div class="chiffres">
+                    <div class="chiffre"><b>BTS SIO</b><span>option SLAM, en alternance</span></div>
+                    <div class="chiffre"><b>8+</b><span>projets sur GitHub</span></div>
+                    <div class="chiffre"><b>1 IA</b><span>de support en entreprise, en cours</span></div>
+                </div>
+                <div class="puces"><span>Java</span><span>PHP</span><span>SQL</span><span>HTML / CSS / JS</span><span>UML</span><span>EBP CRM</span><span>IA</span></div>
+                <div class="liens">
+                    <a class="bouton" href="#bureau">Retour à la porte ↑</a>
+                    <a class="bouton bouton--clair" href="cv.html?lang=fr">CV français</a>
+                    <a class="bouton bouton--clair" href="cv.html?lang=en">English resume</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <span>© <span class="annee">2026</span> Manel Laleg — Portfolio BTS SIO SLAM</span>
+        <span><a href="mailto:manellaleg02@icloud.com">manellaleg02@icloud.com</a></span>
+    </div>
+</footer>
+
+<!-- ===== Fenêtre d'information (une seule, remplie par JavaScript) ===== -->
+<dialog class="modale" aria-labelledby="modale-titre">
+    <div class="modale-tete">
+        <h3 id="modale-titre"></h3>
+        <button class="fermer" type="button" aria-label="Fermer">×</button>
+    </div>
+    <div class="modale-corps"></div>
+    <div class="modale-pied">
+        <button type="button" data-nav="-1">← Précédent</button>
+        <button type="button" data-nav="1">Suivant →</button>
+    </div>
+</dialog>
+
+<!-- ===== Contenu de chaque objet ===== -->
+<!-- Les <template> ne s'affichent pas : le JavaScript copie leur contenu dans la fenêtre. -->
+
+<template id="objet-1" data-titre="Les 3 écrans — mes projets">
+    <p class="sous-titre">Projets BTS</p>
+    <div class="cartes">
+        <div class="carte">
+            <h4>GSB — AppliFrais</h4>
+            <p>Application web de gestion des frais des visiteurs médicaux du laboratoire Galaxy Swiss Bourdin (contexte du BTS SIO).</p>
+            <p class="a-completer">[Ton rôle et ce que tu as développé]</p>
+            <div class="etiquettes"><span>PHP</span><span>MVC</span><span>SQL</span></div>
+        </div>
+        <div class="carte">
+            <h4>Chocolatein</h4>
+            <p>Site web d'une chocolaterie, avec une version volontairement vulnérable pour repérer et corriger des failles de sécurité.</p>
+            <p class="a-completer">[Failles trouvées et corrections apportées]</p>
+            <div class="etiquettes"><span>PHP</span><span>SQL</span><span>Cybersécurité</span></div>
+        </div>
+    </div>
+    <p class="sous-titre">Projets où je pilote l'IA</p>
+    <div class="cartes">
+        <div class="carte carte--ia">
+            <span class="badge">ALTERNANCE · EN COURS</span>
+            <h4>AM Support</h4>
+            <p>Un assistant IA pour l'équipe support d'Aptitudes Méditerranée : il répond aux questions sur EBP CRM à partir de la documentation existante, pour que mes collègues n'aient plus à la fouiller.</p>
+            <p class="a-completer">[Outils utilisés, étapes, résultats]</p>
+            <div class="etiquettes"><span>IA</span><span>Documentation</span><span>EBP CRM</span></div>
+        </div>
+        <div class="carte carte--ia">
+            <span class="badge">PERSO · À VENIR</span>
+            <h4>Banc d'essai d'IA</h4>
+            <p>Un même prompt testé sur plusieurs IA et noté avec une grille : exactitude, informations inventées, clarté.</p>
+            <div class="etiquettes"><span>HTML / CSS / JS</span><span>Esprit critique</span></div>
+        </div>
+    </div>
+    <p class="sous-titre">Autres projets sur mon GitHub</p>
+    <div class="etiquettes"><span>Datalivre</span><span>Loumar</span><span>projet_brico</span><span>projet_imc</span><span>Projet-PAYS</span><span>imposteur</span></div>
+</template>
+
+<template id="objet-2" data-titre="Le tableau — l'architecture MVC">
+    <p>Sur mon tableau blanc, l'architecture que j'utilise pour mes projets PHP : <strong>MVC</strong> (Modèle – Vue – Contrôleur).</p>
+    <div class="cartes">
+        <div class="carte"><h4>Model</h4><p>Les données : il interroge la base de données avec des requêtes SQL préparées (PDO).</p></div>
+        <div class="carte"><h4>Controller</h4><p>Le chef d'orchestre : il reçoit la demande de l'utilisateur, appelle le modèle puis choisit la vue.</p></div>
+        <div class="carte"><h4>View</h4><p>L'affichage : la page HTML / CSS que l'utilisateur voit.</p></div>
+    </div>
+    <p class="sous-titre">Le chemin d'une demande</p>
+    <p>Utilisateur → Controller → Model → Base de données<br>Controller → View → Utilisateur</p>
+    <p>Intérêt : le code est rangé, chaque partie a un seul rôle, et on peut modifier l'affichage sans toucher aux données.</p>
+    <p class="sous-titre">Soft skills</p>
+    <ul class="liste-soft">
+        <li><b>Communication</b>Expliquer une solution technique simplement.</li>
+        <li><b>Analyse du besoin</b>Comprendre ce que le client veut vraiment.</li>
+        <li><b>Sens commercial</b>Convaincre en restant honnête.</li>
+        <li><b>Adaptabilité</b>Alternance entre l'école et l'entreprise.</li>
+    </ul>
+</template>
+
+<template id="objet-3" data-titre="Les cadres — mes certifications">
+    <p>Mes certifications : obtenues ou en préparation. Cliquez sur un cadre pour l'agrandir.</p>
+    <div class="galerie-cadres"></div>
+</template>
+
+<template id="objet-4" data-titre="La bibliothèque — mes compétences">
+    <p>Un livre par technologie. Dans la chambre, survolez un livre pour le faire sortir et cliquez pour lire sa fiche.</p>
+    <div class="legende-niveaux"><span class="niveau niveau--maitrise">Maîtrisé</span><span class="niveau niveau--pratique">Pratiqué</span><span class="niveau niveau--apprentissage">En cours d'apprentissage</span></div>
+    <div class="liste-livres"></div>
+</template>
+
+<template id="objet-5" data-titre="Le porte-documents — mon CV">
+    <p>Mon CV existe en deux langues. Choisissez celle que vous préférez :</p>
+    <div class="choix-cv">
+        <a href="cv.html?lang=fr"><b>Français</b><span>Lire mon CV en français</span></a>
+        <a href="cv.html?lang=en"><b>English</b><span>Read my resume in English</span></a>
+    </div>
+</template>
+
+<template id="objet-6" data-titre="L'enveloppe — Let's connect">
+    <!-- Rempli à partir de js/config.js (partie « contact ») -->
+    <div class="contacts">
+        <p>Une question, une offre d'alternance pour la rentrée 2027 ? Je réponds rapidement.</p>
+        <div class="cartes"><div class="carte"><h4>E-mail</h4><p><a href="mailto:manellaleg02@icloud.com">manellaleg02@icloud.com</a></p></div></div>
+    </div>
+</template>
+
+<template id="objet-7" data-titre="Le balcon — ma vision">
+    <p>Depuis mon balcon, je regarde vers la suite :</p>
+    <ol class="frise">
+        <li><span class="date">ÉTAPE 1</span><h4>Ingénieure d'affaires</h4><p>Comprendre le besoin d'un client, lui proposer la bonne solution technique et l'accompagner jusqu'à sa mise en place.</p></li>
+        <li><span class="date">ÉTAPE 2</span><h4>Spécialisation en intelligence artificielle</h4><p>Aider les entreprises à adopter l'IA de façon utile et maîtrisée, en France comme à l'international.</p></li>
+    </ol>
+    <p class="a-completer">[Pourquoi ce métier et pourquoi l'IA, en une ou deux phrases]</p>
+</template>
+
+<template id="objet-8" data-titre="Le calendrier — mon parcours">
+    <p>Le jour entouré sur mon calendrier : le début de ce portfolio, <em>« My Portfolio – A new chapter begins »</em>.</p>
+    <ol class="frise">
+        <li><span class="date">RENTRÉE 2027</span><h4>École d'ingénieurs ou master, en alternance</h4><p>Pour devenir ingénieure d'affaires.</p></li>
+        <li><span class="date">[20XX] – [20XX]</span><h4>BTS SIO option SLAM, en alternance</h4><p>Aptitudes Méditerranée (Marseille), revendeur du logiciel EBP CRM. Développement d'applications, bases de données, cybersécurité.</p><p class="a-completer">[Nom de l'école] · [Tes missions principales]</p></li>
+        <li><span class="date">[20XX]</span><h4>Baccalauréat</h4><p class="a-completer">[Intitulé, spécialités, établissement]</p></li>
+    </ol>
+    <p class="sous-titre">Référentiel BTS SIO</p>
+    <div class="etiquettes"><span>B1 · Support et services</span><span>B2 · Développement d'applications</span><span>B3 · Cybersécurité</span></div>
+    <p class="sous-titre">Ma veille</p>
+    <p>L'intelligence artificielle au service des entreprises : outils, usages concrets, limites et règles (RGPD, AI Act).</p>
+</template>
+
+<template id="objet-9" data-titre="Le tableau en liège — RGPD et cybersécurité">
+    <p>Mon mur de révisions : les notions clés du RGPD et les principales cyberattaques. Cliquez sur un post-it pour lire sa fiche.</p>
+    <p class="sous-titre">RGPD</p>
+    <div class="postits postits-rgpd"></div>
+    <p class="sous-titre">Cyberattaques</p>
+    <div class="postits postits-cyber"></div>
+    <p class="legende-sources">Sources : CNIL, ANSSI, cybermalveillance.gouv.fr</p>
+</template>
+
+<!-- « three » désigne le fichier de Three.js rangé dans le projet (fonctionne même sans internet) -->
+<script type="importmap">
+    { "imports": { "three": "./js/lib/three.module.min.js" } }
+</script>
+<script src="js/main.js"></script>
+<script type="module" src="js/chambre.js"></script>
+</body>
+</html>
