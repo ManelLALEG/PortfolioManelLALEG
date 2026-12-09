@@ -48,10 +48,10 @@
     <section id="accueil" class="lobby">
         <div class="conteneur">
             <div class="portrait apparition">
-                <!-- PHOTO : mets ton image dans images/ (ex. images/manel.jpg), puis remplace
+                <!-- je remplace
                      tout le bloc <div class="portrait-vide"> par :
                      <img src="images/manel.jpg" alt="Portrait de Manel Laleg"> -->
-                <div class="portrait-vide"><span>ML</span><small>Photo à venir</small></div>
+                <div class="portrait-vide"><span>ML</span><small>en cours</small></div>
             </div>
             <div class="apparition" style="--delai:.15s">
                 <p class="sur-titre">Portfolio · BTS SIO SLAM</p>
@@ -59,17 +59,7 @@
                 <p class="lobby-role">Développeuse en formation, future ingénieure d'affaires en IA</p>
                 <p class="lobby-poste">En alternance chez Aptitudes Méditerranée, revendeur du logiciel EBP CRM, à Marseille.</p>
                 <p class="lobby-bio">Je développe des applications et je m'intéresse à ce que la technologie apporte concrètement aux entreprises. Plutôt qu'une simple page, je vous invite dans ma chambre en 3D : chaque objet raconte une partie de mon parcours.</p>
-                <div class="chiffres">
-                    <div class="chiffre"><b>BTS SIO</b><span>option SLAM, en alternance</span></div>
-                    <div class="chiffre"><b>8+</b><span>projets sur GitHub</span></div>
-                    <div class="chiffre"><b>1 IA</b><span>de support en entreprise, en cours</span></div>
-                </div>
-                <div class="puces"><span>Java</span><span>PHP</span><span>SQL</span><span>HTML / CSS / JS</span><span>UML</span><span>EBP CRM</span><span>IA</span></div>
-                <div class="liens">
-                    <a class="bouton" href="#bureau">Retour à la porte ↑</a>
-                    <a class="bouton bouton--clair" href="cv.html?lang=fr">CV français</a>
-                    <a class="bouton bouton--clair" href="cv.html?lang=en">English resume</a>
-                </div>
+
             </div>
         </div>
     </section>
@@ -79,7 +69,6 @@
 <footer class="pied">
     <div class="conteneur">
         <span>© <span class="annee">2026</span> Manel Laleg — Portfolio BTS SIO SLAM</span>
-        <span><a href="mailto:manellaleg02@icloud.com">manellaleg02@icloud.com</a></span>
     </div>
 </footer>
 
@@ -91,7 +80,7 @@
     </div>
     <div class="modale-corps"></div>
     <div class="modale-pied">
-        <button type="button" data-nav="-1">← Précédent</button>
+        <button type="button" data-nav="-1"> Précédent</button>
         <button type="button" data-nav="1">Suivant →</button>
     </div>
 </dialog>
@@ -126,8 +115,8 @@
         </div>
         <div class="carte carte--ia">
             <span class="badge">PERSO · À VENIR</span>
-            <h4>Banc d'essai d'IA</h4>
-            <p>Un même prompt testé sur plusieurs IA et noté avec une grille : exactitude, informations inventées, clarté.</p>
+            <h4>jeu</h4>
+            <p>imposteur</p>
             <div class="etiquettes"><span>HTML / CSS / JS</span><span>Esprit critique</span></div>
         </div>
     </div>
@@ -136,7 +125,7 @@
 </template>
 
 <template id="objet-2" data-titre="Le tableau — l'architecture MVC">
-    <p>Sur mon tableau blanc, l'architecture que j'utilise pour mes projets PHP : <strong>MVC</strong> (Modèle – Vue – Contrôleur).</p>
+    <p>L'architecture que j'utilise pour mes projets PHP : <strong>MVC</strong> (Modèle – Vue – Contrôleur).</p>
     <div class="cartes">
         <div class="carte"><h4>Model</h4><p>Les données : il interroge la base de données avec des requêtes SQL préparées (PDO).</p></div>
         <div class="carte"><h4>Controller</h4><p>Le chef d'orchestre : il reçoit la demande de l'utilisateur, appelle le modèle puis choisit la vue.</p></div>
@@ -161,7 +150,7 @@
 
 <template id="objet-4" data-titre="La bibliothèque — mes compétences">
     <p>Un livre par technologie. Dans la chambre, survolez un livre pour le faire sortir et cliquez pour lire sa fiche.</p>
-    <div class="legende-niveaux"><span class="niveau niveau--maitrise">Maîtrisé</span><span class="niveau niveau--pratique">Pratiqué</span><span class="niveau niveau--apprentissage">En cours d'apprentissage</span></div>
+    <div class="legende-niveaux"><span class="niveau niveau--maitrise">Pratiqué</span><span class="niveau niveau--pratique">Pratiqué</span><span class="niveau niveau--apprentissage">En cours d'apprentissage</span></div>
     <div class="liste-livres"></div>
 </template>
 
@@ -182,20 +171,20 @@
 </template>
 
 <template id="objet-7" data-titre="Le balcon — ma vision">
-    <p>Depuis mon balcon, je regarde vers la suite :</p>
+    <p>Depuis mon balcon, je regarde vers la suite..</p>
     <ol class="frise">
-        <li><span class="date">ÉTAPE 1</span><h4>Ingénieure d'affaires</h4><p>Comprendre le besoin d'un client, lui proposer la bonne solution technique et l'accompagner jusqu'à sa mise en place.</p></li>
+        <li><span class="date">ÉTAPE 1</span><h4>Ingénieure d'affaires IT</h4><p>Comprendre le besoin d'un client, lui proposer la bonne solution technique et l'accompagner jusqu'à sa mise en place.</p></li>
         <li><span class="date">ÉTAPE 2</span><h4>Spécialisation en intelligence artificielle</h4><p>Aider les entreprises à adopter l'IA de façon utile et maîtrisée, en France comme à l'international.</p></li>
     </ol>
-    <p class="a-completer">[Pourquoi ce métier et pourquoi l'IA, en une ou deux phrases]</p>
+    <p class="a-completer"></p>
 </template>
 
 <template id="objet-8" data-titre="Le calendrier — mon parcours">
-    <p>Le jour entouré sur mon calendrier : le début de ce portfolio, <em>« My Portfolio – A new chapter begins »</em>.</p>
+    <p><em>« My Portfolio – A new chapter begins »</em>.</p>
     <ol class="frise">
-        <li><span class="date">RENTRÉE 2027</span><h4>École d'ingénieurs ou master, en alternance</h4><p>Pour devenir ingénieure d'affaires.</p></li>
-        <li><span class="date">[20XX] – [20XX]</span><h4>BTS SIO option SLAM, en alternance</h4><p>Aptitudes Méditerranée (Marseille), revendeur du logiciel EBP CRM. Développement d'applications, bases de données, cybersécurité.</p><p class="a-completer">[Nom de l'école] · [Tes missions principales]</p></li>
-        <li><span class="date">[20XX]</span><h4>Baccalauréat</h4><p class="a-completer">[Intitulé, spécialités, établissement]</p></li>
+        <li><span class="date">RENTRÉE Septembre 2027</span><h4>Cycle ingénieur – option Ingénierie d'affaires &amp; IA, en alternance</h4><p>ISEN Méditerranée (Toulon) · formation visée pour devenir ingénieure d'affaires.</p><p><a href="https://isen-mediterranee.fr/formation/cycle-ingenieur-option-ingenierie-affaires-ia/" target="_blank" rel="noopener">Voir la formation →</a></p></li>
+        <li><span class="date">[2025] – [2027]</span><h4>BTS SIO option SLAM, en alternance</h4><p><a href="https://bts-sio.lyc-bonaparte.fr/" target="_blank" rel="noopener">Lycée Bonaparte</a> (Toulon) · développement d'applications, bases de données, cybersécurité.</p><p>Alternance chez <a href="https://www.aptitudesmediterranee.fr/" target="_blank" rel="noopener">Aptitudes Méditerranée</a> (Marseille), intégrateur des logiciels EBP (gestion commerciale, comptabilité, CRM). Projet en cours : AM Support, un assistant IA pour le support interne.</p></li>
+        <li><span class="date">[2023]</span><h4>Baccalauréat</h4><p class="a-completer">[Intitulé, spécialités, établissement]</p></li>
     </ol>
     <p class="sous-titre">Référentiel BTS SIO</p>
     <div class="etiquettes"><span>B1 · Support et services</span><span>B2 · Développement d'applications</span><span>B3 · Cybersécurité</span></div>
