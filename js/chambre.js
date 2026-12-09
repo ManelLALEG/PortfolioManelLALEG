@@ -261,7 +261,7 @@ scene.add(boite(0.12, 2.1, 0.07, BLANC_CASSE, -3, 1.05, 0.765));
 scene.add(boite(0.12, 2.1, 0.07, BLANC_CASSE, -3, 1.05, 1.835));
 
 /* ---------- 5. Le tableau blanc : architecture MVC ---------- */
-const tableau = groupeObjet(2, 'Le tableau MVC');
+const tableau = groupeObjet(2, 'Architecture');
 const texMVC = texture(1100, 660, (ctx, l, h) => {
     ctx.fillStyle = '#FCFCFA'; ctx.fillRect(0, 0, l, h);
     // Traces d'effacement légères (réalisme)
