@@ -333,7 +333,7 @@ tableau.add(boite(0.02, 0.018, 0.13, '#1F2330', -2.92, 0.962, -1.1));   // feutr
 tableau.add(boite(0.02, 0.018, 0.13, '#D0312D', -2.92, 0.962, -0.93));  // feutre rouge
 
 /* ---------- 6. La bibliothèque ---------- */
-const bibliotheque = groupeObjet(4, 'La bibliothèque');
+const bibliotheque = groupeObjet(4, 'Bibliothèque');
 const BIB_X = -2.35;          // centre du meuble
 const BIB_Z = -2.28;
 bibliotheque.add(boite(1.05, 2.0, 0.04, BLANC_CASSE, BIB_X, 1.0, -2.48));          // fond
@@ -388,7 +388,7 @@ livres.forEach((livre, i) => {
 });
 
 /* ---------- 7. Le calendrier et les post-it ---------- */
-const calendrierObjet = groupeObjet(8, 'Le calendrier');
+const calendrierObjet = groupeObjet(8, 'Parcours');
 const NOMS_MOIS = ['JANVIER', 'FÉVRIER', 'MARS', 'AVRIL', 'MAI', 'JUIN', 'JUILLET', 'AOÛT', 'SEPTEMBRE', 'OCTOBRE', 'NOVEMBRE', 'DÉCEMBRE'];
 const texCalendrier = texture(400, 520, (ctx, l, h) => {
     ctx.fillStyle = BLANC_CASSE; ctx.fillRect(0, 0, l, h);
@@ -669,7 +669,7 @@ led.position.set(BUREAU_X, 0.79, -2.44);
 scene.add(led);
 
 // --- 1. Les 3 écrans ---
-const ecrans = groupeObjet(1, 'Mes projets');
+const ecrans = groupeObjet(1, 'Projets');
 function texEcran(titre, lignes) {
     return texture(640, 380, (ctx, l, h) => {
         ctx.fillStyle = '#141A33'; ctx.fillRect(0, 0, l, h);
@@ -720,7 +720,7 @@ portable.rotation.y = -0.35;
 ecrans.add(portable);
 
 // --- 6. L'enveloppe (contact) dans une corbeille à courrier ---
-const enveloppe = groupeObjet(6, 'Me contacter');
+const enveloppe = groupeObjet(6, 'Contact');
 enveloppe.add(boite(0.36, 0.03, 0.26, BLEU_PROFOND, BUREAU_X - 1.0, 0.8, BUREAU_Z + 0.17));
 const texEnveloppe = texture(320, 220, (ctx, l, h) => {
     ctx.fillStyle = '#FBF4EC'; ctx.fillRect(0, 0, l, h);
