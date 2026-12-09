@@ -63,10 +63,10 @@ export const livres = [
 /* ---------- LE CALENDRIER ----------
    mois : 1 = janvier, 2 = février, ..., 12 = décembre */
 export const calendrier = {
-    annee: 2027,
-    mois: 2,
-    jourEntoure: 8,
-    note: 'My Portfolio –\nA new chapter\nbegins'
+    annee: 2026,
+    mois: 12,
+    jourEntoure: 3,
+    note: 'Portfolio\nShip\nday'
 };
 
 /* ---------- LES POST-IT (petits mots sur les murs) ---------- */
